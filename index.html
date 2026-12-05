@@ -85,6 +85,17 @@
     .nav__list a:hover { color: var(--white); }
     .nav__list a:hover::after { width: 100%; }
 
+
+    /* ── FOND ANIMÉ NUMÉRIQUE ── */
+    #bg-digital {
+      position: fixed;
+      inset: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .hero, .section, .footer { position: relative; z-index: 1; }
+
     /* ── HERO ── */
     .hero {
       min-height: 100vh;
@@ -300,6 +311,9 @@
 </head>
 <body>
 
+  <!-- Fond animé numérique -->
+  <canvas id="bg-digital" aria-hidden="true"></canvas>
+
   <!-- Navigation fixe -->
   <header class="nav">
     <div class="nav__logo">swan.mesguen</div>
@@ -374,6 +388,87 @@
     <div class="footer__line"></div>
     <span class="footer__copy" style="font-size:11px; opacity:.5;">BTS SIO – SISR</span>
   </footer>
+
+
+  <!-- Script du fond animé : réseau de points + pluie de chiffres binaires -->
+  <script>
+  (function () {
+    const canvas = document.getElementById('bg-digital');
+    const ctx = canvas.getContext('2d');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let w, h, dpr, nodes = [], drops = [], colW = 22;
+
+    function resize() {
+      dpr = window.devicePixelRatio || 1;
+      w = window.innerWidth; h = window.innerHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      // Points du réseau (moins nombreux sur petit écran)
+      const count = Math.round(Math.min(90, (w * h) / 18000));
+      nodes = Array.from({ length: count }, () => ({
+        x: Math.random() * w, y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35,
+        r: Math.random() * 1.6 + 0.6
+      }));
+      // Colonnes de chiffres binaires
+      const cols = Math.ceil(w / colW);
+      drops = Array.from({ length: cols }, () => ({
+        y: Math.random() * -h, speed: Math.random() * 0.9 + 0.4,
+        active: Math.random() < 0.35
+      }));
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+
+      // Grille légère
+      ctx.strokeStyle = 'rgba(56,189,248,0.035)';
+      ctx.lineWidth = 1;
+      for (let x = 0; x < w; x += 60) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+      for (let y = 0; y < h; y += 60) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+
+      // Pluie de 0 et 1
+      ctx.font = '13px "JetBrains Mono", monospace';
+      drops.forEach((d, i) => {
+        if (!d.active) return;
+        const x = i * colW;
+        for (let k = 0; k < 14; k++) {
+          const y = d.y - k * 18;
+          if (y < -20 || y > h + 20) continue;
+          const alpha = k === 0 ? 0.35 : 0.16 * (1 - k / 14);
+          ctx.fillStyle = 'rgba(56,189,248,' + alpha + ')';
+          ctx.fillText(Math.random() < 0.5 ? '0' : '1', x, y);
+        }
+        d.y += d.speed;
+        if (d.y - 14 * 18 > h) { d.y = Math.random() * -200; d.active = Math.random() < 0.35; d.speed = Math.random() * 0.9 + 0.4; }
+      });
+
+      // Réseau de points reliés
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        a.x += a.vx; a.y += a.vy;
+        if (a.x < 0 || a.x > w) a.vx *= -1;
+        if (a.y < 0 || a.y > h) a.vy *= -1;
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j];
+          const dx = a.x - b.x, dy = a.y - b.y, dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 150) {
+            ctx.strokeStyle = 'rgba(56,189,248,' + (0.18 * (1 - dist / 150)) + ')';
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          }
+        }
+        ctx.fillStyle = 'rgba(56,189,248,0.55)';
+        ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2); ctx.fill();
+      }
+
+      if (!reduceMotion) requestAnimationFrame(draw);
+    }
+
+    resize();
+    window.addEventListener('resize', resize);
+    draw();
+  })();
+  </script>
 
 </body>
 </html>
