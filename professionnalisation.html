@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Professionnalisation – Swan MESGUEN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:        #0A1628;
+      --navy-mid:    #0F2040;
+      --navy-light:  #1A3050;
+      --slate:       #94A3B8;
+      --slate-light: #CBD5E1;
+      --white:       #F0F4F8;
+      --cyan:        #38BDF8;
+      --border:      rgba(56,189,248,0.15);
+      --border-soft: rgba(148,163,184,0.15);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--navy);
+      color: var(--slate-light);
+      font-size: 16px;
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── NAV ── */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(10,22,40,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .nav__logo {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      color: var(--cyan);
+      letter-spacing: 0.05em;
+      text-decoration: none;
+    }
+
+    .nav__back {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--slate);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav__back:hover { color: var(--cyan); }
+    .nav__back:hover svg { transform: translateX(-3px); }
+    .nav__back svg { transition: transform 0.2s; }
+
+    /* ── PAGE HEADER ── */
+    .page-header {
+      padding: 9rem 10vw 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-header::before {
+      content: '';
+      position: absolute;
+      top: -150px; right: -100px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(56,189,248,0.05) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .page-header__eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .page-header__eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 24px; height: 1px;
+      background: var(--cyan);
+    }
+
+    .page-header__title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+
+    .page-header__sub {
+      font-size: 1rem;
+      color: var(--slate);
+      max-width: 480px;
+    }
+
+    /* ── MAIN ── */
+    main {
+      flex: 1;
+      padding: 2rem 10vw 5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    /* ── PROJECT CARD ── */
+    .project-card {
+      background: var(--navy-mid);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 2rem 2.25rem;
+      transition: border-color 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px; height: 100%;
+      background: var(--cyan);
+      opacity: 0.4;
+      transition: opacity 0.2s;
+    }
+
+    .project-card:hover { border-color: var(--border); }
+    .project-card:hover::before { opacity: 1; }
+
+    /* ── CARD HEADER ── */
+    .project-card__header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1.5rem;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .project-card__meta { flex: 1; min-width: 0; }
+
+    .project-card__type {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 0.4rem;
+    }
+
+    .project-card__title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.3;
+    }
+
+    /* ── TAGS ── */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      color: var(--slate);
+      background: rgba(148,163,184,0.05);
+    }
+
+    /* ── DESCRIPTION ── */
+    .project-card__desc {
+      font-size: 0.95rem;
+      color: var(--slate-light);
+      line-height: 1.75;
+      margin-bottom: 1.5rem;
+    }
+
+    .project-card__desc strong {
+      color: var(--white);
+      font-weight: 600;
+    }
+
+    /* ── OBJECTIVES ── */
+    .objectives {
+      margin-bottom: 1.75rem;
+    }
+
+    .objectives__label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--slate);
+      margin-bottom: 0.75rem;
+    }
+
+    .objectives__list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .objectives__list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      font-size: 14px;
+      color: var(--slate-light);
+    }
+
+    .objectives__list li::before {
+      content: '';
+      display: inline-block;
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--cyan);
+      margin-top: 8px;
+      flex-shrink: 0;
+    }
+
+    /* ── ACTIONS ── */
+    .project-card__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+
+    .btn--primary {
+      border: 1px solid rgba(56,189,248,0.4);
+      color: var(--cyan);
+      background: rgba(56,189,248,0.06);
+    }
+
+    .btn--primary:hover {
+      background: rgba(56,189,248,0.12);
+      border-color: var(--cyan);
+    }
+
+    .btn--secondary {
+      border: 1px solid var(--border-soft);
+      color: var(--slate-light);
+      background: var(--navy-light);
+    }
+
+    .btn--secondary:hover {
+      border-color: var(--border);
+      color: var(--white);
+    }
+
+    .btn svg {
+      width: 14px; height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      border-top: 1px solid var(--border-soft);
+      padding: 1.75rem 10vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer__copy {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--slate);
+      opacity: 0.6;
+    }
+
+
+    /* ── STATS ── */
+    .stats { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+    .stat {
+      background: var(--navy-mid); border: 1px solid var(--border-soft);
+      border-radius: 12px; padding: 0.9rem 1.4rem; min-width: 130px;
+    }
+    .stat__num { font-family: 'Space Grotesk', sans-serif; font-size: 1.6rem; font-weight: 700; color: var(--cyan); line-height: 1.1; }
+    .stat__label { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--slate); }
+
+    /* ── FILTRES ── */
+    .filters { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .filter {
+      font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.05em;
+      padding: 6px 14px; border-radius: 999px; cursor: pointer;
+      border: 1px solid var(--border-soft); color: var(--slate); background: transparent;
+      transition: all 0.2s;
+    }
+    .filter:hover { color: var(--white); border-color: var(--border); }
+    .filter.is-active { color: var(--cyan); border-color: rgba(56,189,248,0.5); background: rgba(56,189,248,0.08); }
+
+    /* ── GRILLE TP ── */
+    .tp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.5rem; }
+    .tp-grid .project-card { display: flex; flex-direction: column; }
+    .tp-grid .project-card__desc { flex: 1; }
+    .project-card.is-hidden { display: none; }
+    .project-card__date {
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--slate);
+      white-space: nowrap; padding-top: 2px;
+    }
+    .badge-todo {
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--slate);
+      opacity: 0.7; font-style: italic;
+    }
+    .empty { display: none; color: var(--slate); font-size: 14px; }
+
+    @media (max-width: 640px) {
+      .nav { padding: 0 1.25rem; }
+      .page-header, main { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .project-card { padding: 1.5rem; }
+      .tp-grid { grid-template-columns: 1fr; }
+      .footer { flex-direction: column; gap: 0.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="nav">
+    <a href="index.html" class="nav__logo">swan.mesguen</a>
+    <a href="index.html" class="nav__back">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Retour
+    </a>
+  </header>
+
+  <!-- En-tête de page -->
+  <div class="page-header">
+    <p class="page-header__eyebrow">Professionnalisation</p>
+    <h1 class="page-header__title">Mes travaux pratiques</h1>
+    <p class="page-header__sub">L'ensemble des TP réalisés au cours de l'année en BTS SIO option SISR : réseau, système et cybersécurité.</p>
+    <div class="stats">
+      <div class="stat"><div class="stat__num" id="stat-total">0</div><div class="stat__label">TP réalisés</div></div>
+      <div class="stat"><div class="stat__num" id="stat-reseau">0</div><div class="stat__label">Réseau</div></div>
+      <div class="stat"><div class="stat__num" id="stat-systeme">0</div><div class="stat__label">Système</div></div>
+      <div class="stat"><div class="stat__num" id="stat-cyber">0</div><div class="stat__label">Cybersécurité</div></div>
+    </div>
+  </div>
+
+  <main>
+
+    <div class="filters" role="group" aria-label="Filtrer les TP">
+      <button class="filter is-active" data-filter="all">Tous</button>
+      <button class="filter" data-filter="reseau">Réseau</button>
+      <button class="filter" data-filter="systeme">Système</button>
+      <button class="filter" data-filter="cyber">Cybersécurité</button>
+    </div>
+
+    <!--
+      POUR AJOUTER UN TP : copie un bloc <article> ci-dessous et modifie-le.
+      data-cat = "reseau", "systeme" ou "cyber" (sert aux filtres et aux compteurs).
+      Pour un compte-rendu : dépose le PDF dans le dépôt et remplace
+      <span class="badge-todo">…</span> par un bouton <a class="btn btn--secondary" href="MON_FICHIER.pdf">…</a>.
+    -->
+    <section class="tp-grid">
+
+    <article class="project-card" data-cat="reseau">
+      <div class="project-card__header">
+        <div class="project-card__meta">
+          <p class="project-card__type">TP Réseau</p>
+          <h2 class="project-card__title">Service DHCP sur Windows Server 2022</h2>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag">Windows Server 2022</span>
+        <span class="tag">DHCP</span>
+        <span class="tag">Proxmox VE</span>
+        <span class="tag">DNS</span>
+      </div>
+      <p class="project-card__desc">Déploiement d'un <strong>serveur DHCP</strong> sous Windows Server 2022 virtualisé sur <strong>Proxmox VE</strong> : création de l'étendue, options DNS / passerelle et tests depuis un client.</p>
+      <div class="project-card__actions">
+        <a class="btn btn--secondary" href="TP5_MESGUEN.pdf" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+          Compte-rendu PDF
+        </a>
+      </div>
+    </article>
+    <article class="project-card" data-cat="reseau">
+      <div class="project-card__header">
+        <div class="project-card__meta">
+          <p class="project-card__type">TP Réseau</p>
+          <h2 class="project-card__title">Routage dynamique OSPF</h2>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag">Cisco Packet Tracer</span>
+        <span class="tag">OSPF</span>
+        <span class="tag">Routage</span>
+      </div>
+      <p class="project-card__desc">Topologie à <strong>quatre routeurs</strong> sous Packet Tracer : configuration d'<strong>OSPF</strong>, modification des coûts et observation du reroutage après une panne de lien.</p>
+      <div class="project-card__actions">
+        <span class="badge-todo">Compte-rendu à venir</span>
+      </div>
+    </article>
+    <article class="project-card" data-cat="systeme">
+      <div class="project-card__header">
+        <div class="project-card__meta">
+          <p class="project-card__type">TP Système</p>
+          <h2 class="project-card__title">Serveur DNS avec Bind9</h2>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag">Linux</span>
+        <span class="tag">Bind9</span>
+        <span class="tag">DNS</span>
+      </div>
+      <p class="project-card__desc">Mise en place d'un <strong>serveur DNS Bind9</strong> pour la zone <strong>jardinsainteloi.com</strong>.</p>
+      <div class="project-card__actions">
+        <span class="badge-todo">Compte-rendu à venir</span>
+      </div>
+    </article>
+    <article class="project-card" data-cat="systeme">
+      <div class="project-card__header">
+        <div class="project-card__meta">
+          <p class="project-card__type">TP Système</p>
+          <h2 class="project-card__title">Installation de GLPI sur Debian 12</h2>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag">Debian 12</span>
+        <span class="tag">GLPI 10</span>
+        <span class="tag">LAMP</span>
+        <span class="tag">MariaDB</span>
+      </div>
+      <p class="project-card__desc">Installation de <strong>GLPI 10.0.17</strong> sur une pile <strong>LAMP</strong> (Apache, MariaDB, PHP) sous Debian 12, avec dépannage de l'installateur web.</p>
+      <div class="project-card__actions">
+        <span class="badge-todo">Compte-rendu à venir</span>
+      </div>
+    </article>
+    <article class="project-card" data-cat="cyber">
+      <div class="project-card__header">
+        <div class="project-card__meta">
+          <p class="project-card__type">TP Cybersécurité</p>
+          <h2 class="project-card__title">Intégrité des fichiers : MD5 vs SHA-256</h2>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag">Hachage</span>
+        <span class="tag">MD5</span>
+        <span class="tag">SHA-256</span>
+        <span class="tag">Intégrité</span>
+      </div>
+      <p class="project-card__desc">Vérification de l'<strong>intégrité</strong> de fichiers par empreintes et comparaison des algorithmes <strong>MD5</strong> et <strong>SHA-256</strong> (scénario BOXTOBED).</p>
+      <div class="project-card__actions">
+        <span class="badge-todo">Compte-rendu à venir</span>
+      </div>
+    </article>
+    <article class="project-card" data-cat="cyber">
+      <div class="project-card__header">
+        <div class="project-card__meta">
+          <p class="project-card__type">TP Cybersécurité</p>
+          <h2 class="project-card__title">ARP poisoning et capture HTTP</h2>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag">Kali Linux</span>
+        <span class="tag">Wireshark</span>
+        <span class="tag">ARP</span>
+        <span class="tag">HTTPS</span>
+      </div>
+      <p class="project-card__desc">Attaque par <strong>empoisonnement ARP</strong> et capture du trafic HTTP vers Mutillidae avec <strong>Wireshark</strong>, puis mise en place de <strong>HTTPS</strong> comme contre-mesure.</p>
+      <div class="project-card__actions">
+        <span class="badge-todo">Compte-rendu à venir</span>
+      </div>
+    </article>
+    <article class="project-card" data-cat="cyber">
+      <div class="project-card__header">
+        <div class="project-card__meta">
+          <p class="project-card__type">TP Cybersécurité</p>
+          <h2 class="project-card__title">Injection SQL sur Mutillidae</h2>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag">SQL</span>
+        <span class="tag">OWASP</span>
+        <span class="tag">Mutillidae</span>
+        <span class="tag">Web</span>
+      </div>
+      <p class="project-card__desc">Exploitation d'une <strong>injection SQL</strong> en niveau de sécurité 0 puis 5, et comparaison du code des fonctions d'assainissement des entrées.</p>
+      <div class="project-card__actions">
+        <span class="badge-todo">Compte-rendu à venir</span>
+      </div>
+    </article>
+    <article class="project-card" data-cat="cyber">
+      <div class="project-card__header">
+        <div class="project-card__meta">
+          <p class="project-card__type">TP Cybersécurité</p>
+          <h2 class="project-card__title">Attaque MITM d'un service SSH</h2>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag">SSH</span>
+        <span class="tag">ettercap</span>
+        <span class="tag">ARP spoofing</span>
+        <span class="tag">SSHFP</span>
+      </div>
+      <p class="project-card__desc">Interception d'identifiants SSH (<strong>ettercap + ssh-mitm</strong>), étude du mécanisme TOFU / known_hosts et de Diffie-Hellman, contre-mesures <strong>SSHFP</strong> et durcissement OpenSSH.</p>
+      <div class="project-card__actions">
+        <span class="badge-todo">Compte-rendu à venir</span>
+      </div>
+    </article>
+
+    </section>
+    <p class="empty" id="empty">Aucun TP dans cette catégorie pour l'instant.</p>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <span class="footer__copy">© 2026 Swan MESGUEN</span>
+    <span class="footer__copy">BTS SIO – SISR</span>
+  </footer>
+
+  <script>
+    const cards = document.querySelectorAll('.tp-grid .project-card');
+    const count = c => [...cards].filter(el => c === 'all' || el.dataset.cat === c).length;
+    document.getElementById('stat-total').textContent   = count('all');
+    document.getElementById('stat-reseau').textContent  = count('reseau');
+    document.getElementById('stat-systeme').textContent = count('systeme');
+    document.getElementById('stat-cyber').textContent   = count('cyber');
+
+    document.querySelectorAll('.filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter').forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        const f = btn.dataset.filter;
+        cards.forEach(el => el.classList.toggle('is-hidden', f !== 'all' && el.dataset.cat !== f));
+        document.getElementById('empty').style.display = count(f) ? 'none' : 'block';
+      });
+    });
+  </script>
+
+</body>
+</html>
