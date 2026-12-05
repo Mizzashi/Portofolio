@@ -406,12 +406,13 @@
   <div class="page-header">
     <p class="page-header__eyebrow">Professionnalisation</p>
     <h1 class="page-header__title">Mes travaux pratiques</h1>
-    <p class="page-header__sub">L'ensemble des TP réalisés au cours de l'année en BTS SIO option SISR : réseau, système et cybersécurité.</p>
+    <p class="page-header__sub">L'ensemble des TP réalisés au cours de l'année en BTS SIO option SISR : réseau, système, cybersécurité et ateliers de professionnalisation.</p>
     <div class="stats">
       <div class="stat"><div class="stat__num" id="stat-total">0</div><div class="stat__label">TP réalisés</div></div>
       <div class="stat"><div class="stat__num" id="stat-reseau">0</div><div class="stat__label">Réseau</div></div>
       <div class="stat"><div class="stat__num" id="stat-systeme">0</div><div class="stat__label">Système</div></div>
       <div class="stat"><div class="stat__num" id="stat-cyber">0</div><div class="stat__label">Cybersécurité</div></div>
+      <div class="stat"><div class="stat__num" id="stat-ap">0</div><div class="stat__label">Ateliers pro</div></div>
     </div>
   </div>
 
@@ -422,6 +423,7 @@
       <button class="filter" data-filter="reseau">Réseau</button>
       <button class="filter" data-filter="systeme">Système</button>
       <button class="filter" data-filter="cyber">Cybersécurité</button>
+      <button class="filter" data-filter="ap">Atelier Professionnalisation</button>
     </div>
 
     <!--
@@ -641,6 +643,33 @@
       </div>
     </article>
 
+    <article class="project-card" data-cat="ap">
+      <div class="project-card__header">
+        <div class="project-card__meta">
+          <p class="project-card__type">Atelier pro · AP3</p>
+          <h2 class="project-card__title">Projet PROXY — Caribbean Project</h2>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag">pfSense</span>
+        <span class="tag">Squid</span>
+        <span class="tag">Active Directory</span>
+        <span class="tag">GPO</span>
+        <span class="tag">DMZ</span>
+      </div>
+      <p class="project-card__desc">Projet en binôme : architecture à <strong>double pare-feu pfSense</strong> avec DMZ, contrôleur de domaine Windows Server (<strong>AD, DNS, DHCP</strong>) et <strong>proxy Squid</strong> filtrant authentifié en LDAP, déployé par <strong>GPO</strong> et protégé contre le contournement.</p>
+      <div class="project-card__actions">
+        <button class="btn btn--primary" data-pdf="ap3-projet-proxy-caribbean.pdf" data-title="Projet PROXY — Caribbean Project">
+          <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          Documentation technique
+        </button>
+        <a class="btn btn--secondary" href="ap3-projet-proxy-caribbean.pdf" download title="Télécharger">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+          Télécharger
+        </a>
+      </div>
+    </article>
+
     </section>
     <p class="empty" id="empty">Aucun TP dans cette catégorie pour l'instant.</p>
 
@@ -670,7 +699,8 @@
   <script>
     const cards = document.querySelectorAll('.tp-grid .project-card');
     const count = c => [...cards].filter(el => c === 'all' || el.dataset.cat === c).length;
-    document.getElementById('stat-total').textContent   = count('all');
+    document.getElementById('stat-total').textContent   = count('all') - count('ap');
+    document.getElementById('stat-ap').textContent      = count('ap');
     document.getElementById('stat-reseau').textContent  = count('reseau');
     document.getElementById('stat-systeme').textContent = count('systeme');
     document.getElementById('stat-cyber').textContent   = count('cyber');
