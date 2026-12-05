@@ -359,6 +359,27 @@
     }
     .empty { display: none; color: var(--slate); font-size: 14px; }
 
+
+    /* ── VISIONNEUSE PDF ── */
+    button.btn { cursor: pointer; font-family: inherit; }
+    .viewer {
+      position: fixed; inset: 0; z-index: 200; display: none;
+      background: rgba(5,12,24,0.85); backdrop-filter: blur(6px);
+      padding: 2rem; align-items: center; justify-content: center;
+    }
+    .viewer.is-open { display: flex; }
+    .viewer__box {
+      width: min(1100px, 100%); height: 100%; display: flex; flex-direction: column;
+      background: var(--navy-mid); border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+    }
+    .viewer__bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      padding: 0.75rem 1.25rem; border-bottom: 1px solid var(--border-soft);
+    }
+    .viewer__title { font-family: 'Space Grotesk', sans-serif; font-weight: 500; color: var(--white); font-size: 0.95rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .viewer__tools { display: flex; gap: 0.5rem; flex-shrink: 0; }
+    .viewer iframe { flex: 1; width: 100%; border: 0; background: #fff; }
+
     @media (max-width: 640px) {
       .nav { padding: 0 1.25rem; }
       .page-header, main { padding-left: 1.5rem; padding-right: 1.5rem; }
@@ -407,7 +428,7 @@
       POUR AJOUTER UN TP : copie un bloc <article> ci-dessous et modifie-le.
       data-cat = "reseau", "systeme" ou "cyber" (sert aux filtres et aux compteurs).
       Pour un compte-rendu : dépose le PDF dans le dépôt et remplace
-      <span class="badge-todo">…</span> par un bouton <a class="btn btn--secondary" href="MON_FICHIER.pdf">…</a>.
+      <span class="badge-todo">…</span> par un bouton <button class="btn btn--primary" data-pdf="MON_FICHIER.pdf" data-title="Titre">Compte-rendu PDF</button>.
     -->
     <section class="tp-grid">
 
@@ -426,12 +447,17 @@
       </div>
       <p class="project-card__desc">Déploiement d'un <strong>serveur DHCP</strong> sous Windows Server 2022 virtualisé sur <strong>Proxmox VE</strong> : création de l'étendue, options DNS / passerelle et tests depuis un client.</p>
       <div class="project-card__actions">
-        <a class="btn btn--secondary" href="TP5_MESGUEN.pdf" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+        <button class="btn btn--primary" data-pdf="TP5_MESGUEN.pdf" data-title="Service DHCP sur Windows Server 2022">
+          <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
           Compte-rendu PDF
+        </button>
+        <a class="btn btn--secondary" href="TP5_MESGUEN.pdf" download title="Télécharger">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+          Télécharger
         </a>
       </div>
     </article>
+
     <article class="project-card" data-cat="reseau">
       <div class="project-card__header">
         <div class="project-card__meta">
@@ -440,50 +466,77 @@
         </div>
       </div>
       <div class="tags">
-        <span class="tag">Cisco Packet Tracer</span>
+        <span class="tag">Debian 12</span>
+        <span class="tag">FRRouting</span>
         <span class="tag">OSPF</span>
-        <span class="tag">Routage</span>
+        <span class="tag">RIPv2</span>
+        <span class="tag">EIGRP</span>
       </div>
-      <p class="project-card__desc">Topologie à <strong>quatre routeurs</strong> sous Packet Tracer : configuration d'<strong>OSPF</strong>, modification des coûts et observation du reroutage après une panne de lien.</p>
+      <p class="project-card__desc">Maquette multi-sites virtualisée : cœur <strong>OSPF multi-aires</strong> interconnecté avec des domaines <strong>RIPv2</strong> et <strong>EIGRP</strong> sous FRRouting, redistribution, tests de convergence et dépannage après panne.</p>
       <div class="project-card__actions">
-        <span class="badge-todo">Compte-rendu à venir</span>
+        <button class="btn btn--primary" data-pdf="tp-routage-rip-ospf-eigrp.pdf" data-title="Routage dynamique OSPF">
+          <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          Compte-rendu PDF
+        </button>
+        <a class="btn btn--secondary" href="tp-routage-rip-ospf-eigrp.pdf" download title="Télécharger">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+          Télécharger
+        </a>
       </div>
     </article>
+
     <article class="project-card" data-cat="systeme">
       <div class="project-card__header">
         <div class="project-card__meta">
           <p class="project-card__type">TP Système</p>
-          <h2 class="project-card__title">Serveur DNS avec Bind9</h2>
-        </div>
-      </div>
-      <div class="tags">
-        <span class="tag">Linux</span>
-        <span class="tag">Bind9</span>
-        <span class="tag">DNS</span>
-      </div>
-      <p class="project-card__desc">Mise en place d'un <strong>serveur DNS Bind9</strong> pour la zone <strong>jardinsainteloi.com</strong>.</p>
-      <div class="project-card__actions">
-        <span class="badge-todo">Compte-rendu à venir</span>
-      </div>
-    </article>
-    <article class="project-card" data-cat="systeme">
-      <div class="project-card__header">
-        <div class="project-card__meta">
-          <p class="project-card__type">TP Système</p>
-          <h2 class="project-card__title">Installation de GLPI sur Debian 12</h2>
+          <h2 class="project-card__title">Inventaire du parc avec OCS Inventory</h2>
         </div>
       </div>
       <div class="tags">
         <span class="tag">Debian 12</span>
-        <span class="tag">GLPI 10</span>
+        <span class="tag">OCS Inventory NG</span>
         <span class="tag">LAMP</span>
         <span class="tag">MariaDB</span>
       </div>
-      <p class="project-card__desc">Installation de <strong>GLPI 10.0.17</strong> sur une pile <strong>LAMP</strong> (Apache, MariaDB, PHP) sous Debian 12, avec dépannage de l'installateur web.</p>
+      <p class="project-card__desc">Déploiement d'un serveur <strong>OCS Inventory NG</strong> sous Debian 12 (Apache, PHP, <strong>MariaDB</strong>), sécurisation de la console et installation de l'<strong>agent sur deux postes Windows</strong>.</p>
       <div class="project-card__actions">
-        <span class="badge-todo">Compte-rendu à venir</span>
+        <button class="btn btn--primary" data-pdf="tp-ocs-inventory.pdf" data-title="Inventaire du parc avec OCS Inventory">
+          <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          Compte-rendu PDF
+        </button>
+        <a class="btn btn--secondary" href="tp-ocs-inventory.pdf" download title="Télécharger">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+          Télécharger
+        </a>
       </div>
     </article>
+
+    <article class="project-card" data-cat="systeme">
+      <div class="project-card__header">
+        <div class="project-card__meta">
+          <p class="project-card__type">TP Système</p>
+          <h2 class="project-card__title">Collecte des preuves numériques</h2>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag">pfSense</span>
+        <span class="tag">NTP</span>
+        <span class="tag">Journalisation</span>
+        <span class="tag">Pare-feu</span>
+      </div>
+      <p class="project-card__desc">Configuration de <strong>pfSense</strong> en serveur de temps <strong>NTP</strong>, synchronisation du serveur web et <strong>journalisation</strong> des règles de filtrage pour tracer les connexions.</p>
+      <div class="project-card__actions">
+        <button class="btn btn--primary" data-pdf="tp7-preuves-numeriques-pfsense.pdf" data-title="Collecte des preuves numériques">
+          <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          Compte-rendu PDF
+        </button>
+        <a class="btn btn--secondary" href="tp7-preuves-numeriques-pfsense.pdf" download title="Télécharger">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+          Télécharger
+        </a>
+      </div>
+    </article>
+
     <article class="project-card" data-cat="cyber">
       <div class="project-card__header">
         <div class="project-card__meta">
@@ -497,11 +550,19 @@
         <span class="tag">SHA-256</span>
         <span class="tag">Intégrité</span>
       </div>
-      <p class="project-card__desc">Vérification de l'<strong>intégrité</strong> de fichiers par empreintes et comparaison des algorithmes <strong>MD5</strong> et <strong>SHA-256</strong> (scénario BOXTOBED).</p>
+      <p class="project-card__desc">Vérification de l'<strong>intégrité</strong> d'un fichier téléchargé par sa somme de contrôle et comparaison des algorithmes <strong>MD5</strong> et <strong>SHA-256</strong>.</p>
       <div class="project-card__actions">
-        <span class="badge-todo">Compte-rendu à venir</span>
+        <button class="btn btn--primary" data-pdf="tp-integrite-md5-sha256.pdf" data-title="Intégrité des fichiers : MD5 vs SHA-256">
+          <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          Compte-rendu PDF
+        </button>
+        <a class="btn btn--secondary" href="tp-integrite-md5-sha256.pdf" download title="Télécharger">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+          Télécharger
+        </a>
       </div>
     </article>
+
     <article class="project-card" data-cat="cyber">
       <div class="project-card__header">
         <div class="project-card__meta">
@@ -515,11 +576,19 @@
         <span class="tag">ARP</span>
         <span class="tag">HTTPS</span>
       </div>
-      <p class="project-card__desc">Attaque par <strong>empoisonnement ARP</strong> et capture du trafic HTTP vers Mutillidae avec <strong>Wireshark</strong>, puis mise en place de <strong>HTTPS</strong> comme contre-mesure.</p>
+      <p class="project-card__desc">Attaque par <strong>empoisonnement ARP</strong> pour se placer entre la victime et la passerelle, capture du trafic avec <strong>Wireshark</strong> et comparaison des échanges en HTTP et en <strong>HTTPS</strong>.</p>
       <div class="project-card__actions">
-        <span class="badge-todo">Compte-rendu à venir</span>
+        <button class="btn btn--primary" data-pdf="tp-fiche2-arp-http-https.pdf" data-title="ARP poisoning et capture HTTP">
+          <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          Compte-rendu PDF
+        </button>
+        <a class="btn btn--secondary" href="tp-fiche2-arp-http-https.pdf" download title="Télécharger">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+          Télécharger
+        </a>
       </div>
     </article>
+
     <article class="project-card" data-cat="cyber">
       <div class="project-card__header">
         <div class="project-card__meta">
@@ -533,27 +602,42 @@
         <span class="tag">Mutillidae</span>
         <span class="tag">Web</span>
       </div>
-      <p class="project-card__desc">Exploitation d'une <strong>injection SQL</strong> en niveau de sécurité 0 puis 5, et comparaison du code des fonctions d'assainissement des entrées.</p>
+      <p class="project-card__desc">Exploitation d'une <strong>injection SQL</strong> sur Mutillidae depuis Kali Linux, puis mise en place et vérification d'une <strong>contre-mesure côté application</strong>.</p>
       <div class="project-card__actions">
-        <span class="badge-todo">Compte-rendu à venir</span>
+        <button class="btn btn--primary" data-pdf="tp-injection-sql-mutillidae.pdf" data-title="Injection SQL sur Mutillidae">
+          <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          Compte-rendu PDF
+        </button>
+        <a class="btn btn--secondary" href="tp-injection-sql-mutillidae.pdf" download title="Télécharger">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+          Télécharger
+        </a>
       </div>
     </article>
+
     <article class="project-card" data-cat="cyber">
       <div class="project-card__header">
         <div class="project-card__meta">
           <p class="project-card__type">TP Cybersécurité</p>
-          <h2 class="project-card__title">Attaque MITM d'un service SSH</h2>
+          <h2 class="project-card__title">Robustesse des mots de passe</h2>
         </div>
       </div>
       <div class="tags">
-        <span class="tag">SSH</span>
-        <span class="tag">ettercap</span>
-        <span class="tag">ARP spoofing</span>
-        <span class="tag">SSHFP</span>
+        <span class="tag">Windows 10</span>
+        <span class="tag">fgdump</span>
+        <span class="tag">John the Ripper</span>
+        <span class="tag">Ophcrack</span>
       </div>
-      <p class="project-card__desc">Interception d'identifiants SSH (<strong>ettercap + ssh-mitm</strong>), étude du mécanisme TOFU / known_hosts et de Diffie-Hellman, contre-mesures <strong>SSHFP</strong> et durcissement OpenSSH.</p>
+      <p class="project-card__desc">Extraction des empreintes de mots de passe Windows avec <strong>fgdump</strong>, puis tests de robustesse avec <strong>John the Ripper</strong> et <strong>Ophcrack</strong>, pour sensibiliser aux bons usages.</p>
       <div class="project-card__actions">
-        <span class="badge-todo">Compte-rendu à venir</span>
+        <button class="btn btn--primary" data-pdf="tp-robustesse-mots-de-passe.pdf" data-title="Robustesse des mots de passe">
+          <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          Compte-rendu PDF
+        </button>
+        <a class="btn btn--secondary" href="tp-robustesse-mots-de-passe.pdf" download title="Télécharger">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+          Télécharger
+        </a>
       </div>
     </article>
 
@@ -561,6 +645,21 @@
     <p class="empty" id="empty">Aucun TP dans cette catégorie pour l'instant.</p>
 
   </main>
+
+
+  <!-- Visionneuse PDF -->
+  <div class="viewer" id="viewer" role="dialog" aria-modal="true">
+    <div class="viewer__box">
+      <div class="viewer__bar">
+        <span class="viewer__title" id="viewer-title"></span>
+        <div class="viewer__tools">
+          <a class="btn btn--secondary" id="viewer-open" href="#" target="_blank" rel="noopener">Nouvel onglet</a>
+          <button class="btn btn--primary" id="viewer-close">Fermer ✕</button>
+        </div>
+      </div>
+      <iframe id="viewer-frame" title="Compte-rendu PDF"></iframe>
+    </div>
+  </div>
 
   <!-- Footer -->
   <footer class="footer">
@@ -585,6 +684,26 @@
         document.getElementById('empty').style.display = count(f) ? 'none' : 'block';
       });
     });
+
+    // Visionneuse PDF
+    const viewer = document.getElementById('viewer');
+    const frame  = document.getElementById('viewer-frame');
+    const closeViewer = () => { viewer.classList.remove('is-open'); frame.src = ''; document.body.style.overflow = ''; };
+    document.querySelectorAll('[data-pdf]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const file = btn.dataset.pdf;
+        // Sur mobile, les PDF intégrés s'affichent mal : on ouvre directement le fichier
+        if (window.innerWidth < 700) { window.open(file, '_blank'); return; }
+        frame.src = file;
+        document.getElementById('viewer-title').textContent = btn.dataset.title;
+        document.getElementById('viewer-open').href = file;
+        viewer.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+    document.getElementById('viewer-close').addEventListener('click', closeViewer);
+    viewer.addEventListener('click', e => { if (e.target === viewer) closeViewer(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeViewer(); });
   </script>
 
 </body>
